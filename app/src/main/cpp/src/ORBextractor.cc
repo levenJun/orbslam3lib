@@ -152,6 +152,7 @@ namespace ORB_SLAM3
         int monoLeftDSP = 0;
         int monoRightDSP = 0;
 
+        //A2:双目特征提取入口:进入dsp
         //Launch DSP Calculations
         cout << "Before DSPMain" << endl;
         int frameId = LynxHardwareAccelerator::lynxHardwareAccelerator->ExtractORB(keypointsLeftCount, keypointsRightCount, _keypointsLeft, _keypointsRight, _descriptorsLeft, _descriptorsRight,

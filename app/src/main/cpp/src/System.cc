@@ -351,6 +351,7 @@ Sophus::SE3f System::TrackStereo(const cv::Mat &imLeft, const cv::Mat &imRight, 
                 mpTracker->GrabImuData(vImuMeas[i_imu]);
         }
 
+        //A0:Frame构造入口
         FrameAHB frame = mpTracker->GrabImageStereoAHB(imagesBuffer, timestamp, filename);
 
         mAHBProcessedMutex.lock();
@@ -419,6 +420,7 @@ void System::ProcessAHBFrameThread(){
             }
         }
 
+        //B0:双目匹配入口
         Sophus::SE3f Tcw = mpTracker->GrabImageStereoAHBFinish(fr);
 
         // Add the cout statements here

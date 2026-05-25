@@ -1521,6 +1521,7 @@ Sophus::SE3f Tracking::GrabImageStereo(const cv::Mat &imRectLeft, const cv::Mat 
 FrameAHB Tracking::GrabImageStereoAHB(AHardwareBuffer* imagesBuffer, const double &timestamp, string filename){
     // We suppose we have only a gray monochrome image...
 
+    //A0:Frame构造入口
     if (mSensor == System::STEREO && !mpCamera2) {
         std::lock_guard<std::mutex> lock(mMutexDualProc);
         FrameAHB frame = FrameAHB(imagesBuffer, timestamp, mpORBextractorLeft, mpORBextractorRight,
@@ -1550,6 +1551,7 @@ Sophus::SE3f Tracking::GrabImageStereoAHBFinish(FrameAHB frameAHB){
         mCurrentFrame = mNextDualProcFrame;
     }
 
+    //B0:双目匹配入口
     if(mSensor == System::STEREO && mpCamera2){
         ((FrameAHB*)&mCurrentFrame)->FinishBuild();
     }

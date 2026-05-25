@@ -173,10 +173,12 @@ void FrameAHB::ExtractORB(AHardwareBuffer* imagesBuffer, const int x0, const int
     monoLeft = 0;
     monoRight = 0;
 
+    //A1:双目特征提取入口
     mnIdMatchingData = (*mpORBextractorLeft)(imagesBuffer, mvKeys,mDescriptors, vLapping_left, mvKeysRight, mDescriptorsRight, vLapping_right, monoLeft, monoRight);
 }
 
-
+    //A1:Frame构造入口,内部
+        //只有双目特征提取,没有双目特征匹配
     FrameAHB::FrameAHB(AHardwareBuffer*& images, const double &timeStamp, ORB_SLAM3::ORBextractor* extractorLeft, ORB_SLAM3::ORBextractor* extractorRight, ORB_SLAM3::ORBVocabulary* voc, cv::Mat &K, cv::Mat &distCoef, const float &bf, const float &thDepth, ORB_SLAM3::GeometricCamera* pCamera, ORB_SLAM3::GeometricCamera* pCamera2, Sophus::SE3f& Tlr,Frame* pPrevF, const ORB_SLAM3::IMU::Calib &ImuCalib)
 {
     std::cout << "FRAMEAHB CONSTRUCTOR 2" << std::endl;
@@ -317,6 +319,7 @@ void FrameAHB::FinishBuild(){
 #ifdef REGISTER_TIMES
     std::chrono::steady_clock::time_point time_StartStereoMatches = std::chrono::steady_clock::now();
 #endif
+    //B1:双目匹配入口
     ComputeStereoFishEyeMatches();
 #ifdef REGISTER_TIMES
     std::chrono::steady_clock::time_point time_EndStereoMatches = std::chrono::steady_clock::now();

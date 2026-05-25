@@ -1160,6 +1160,7 @@ void Frame::ComputeStereoFishEyeMatches() {
 
     std::vector<uint16> indices, dist1, dist2;
 
+    //B2:双目匹配入口:进入dsp
     assert(LynxHardwareAccelerator::lynxHardwareAccelerator != nullptr);
     LynxHardwareAccelerator::lynxHardwareAccelerator->BFMatchORB(mnIdMatchingData, stereoDescRight, stereoDescLeft, indices, dist1, dist2);
 
