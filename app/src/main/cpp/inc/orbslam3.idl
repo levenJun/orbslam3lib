@@ -11,6 +11,8 @@
 #include "AEEStdDef.idl"
 #include "remote.idl"
 
+
+//这里是总的dsp入口函数,只有两个函数： 1)提取orb特征; 2)两组orb描述子匹配.
 interface orbslam3 : remote_handle64{
    long extractFeatures(in sequence<octet> image, in long width, in long height, in long stride, in long threshold, in long vLappingAreaLeft0, in long vLappingAreaLeft1, in long vLappingAreaRight0, in long vLappingAreaRight1,
     rout long leftKeypointsCount, rout sequence<long> leftKeypointsX, rout sequence<long> leftKeypointsY, rout sequence<long> leftKeypointsAngles, rout sequence<long> leftKeypointsLevels, rout sequence<octet> leftKeypointsORB,

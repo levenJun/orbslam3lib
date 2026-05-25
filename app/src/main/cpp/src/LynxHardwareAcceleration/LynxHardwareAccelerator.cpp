@@ -130,6 +130,7 @@ namespace ORB_SLAM3 {
         fclose(file);
     }
 
+    //A2:双目特征提取入口:进入dsp
     int
     LynxHardwareAccelerator::ExtractORB(int& leftKeypointsCount, int& rightKeypointsCount, std::vector<cv::KeyPoint>& leftKeyPoints, std::vector<cv::KeyPoint>& rightKeyPoints, cv::OutputArray& leftDescriptors, cv::OutputArray& rightDescriptors, int vLappingLeft0, int vLappingLeft1, int vLappingRight0, int vLappingRight1, int& monoLeft, int& monoRight) {
 
@@ -143,6 +144,7 @@ namespace ORB_SLAM3 {
         int32_t totalPointsRight = 0;
         int32_t monoLeftDSP = 0;
         int32_t monoRightDSP = 0;
+        //A3:双目特征提取入口:进入dsp
         orbslam3_extractFeatures(mDSPHandle, inputImageRPCMem, (int)DEFAULT_WIDTH*DEFAULT_HEIGHT*2, (int)DEFAULT_WIDTH, (int)DEFAULT_HEIGHT, DEFAULT_WIDTH*2, (int)20, vLappingLeft0, vLappingLeft1, vLappingRight0, vLappingRight1,
                          &totalPointsLeft, (int*)leftKeypointsX, MAX_POINTS, (int*)leftKeypointsY, MAX_POINTS, (int*)leftKeypointsAngle, MAX_POINTS, (int*)leftKeypointsLevels, MAX_POINTS, leftKeypointsORB, MAX_POINTS*32,
                          &totalPointsRight, (int*)rightKeypointsX, MAX_POINTS, (int*)rightKeypointsY, MAX_POINTS, (int*)rightKeypointsAngle, MAX_POINTS, (int*)rightKeypointsLevels, MAX_POINTS, rightKeypointsORB, MAX_POINTS*32,
@@ -203,6 +205,7 @@ namespace ORB_SLAM3 {
         return mFrameCounter;
     }
 
+    //B2:双目匹配入口:进入dsp(未实际调用 dsp接口)
     void LynxHardwareAccelerator::BFMatchORB(int nIdMatchingData, const cv::Mat &leftDescriptors, const cv::Mat &rightDescriptors, std::vector<uint16_t>& indices, std::vector<uint16_t>& dist1, std::vector<uint16_t>& dist2) const {
         int bufferId = (nIdMatchingData+3) % MATCHING_CACHE_SIZE;
 

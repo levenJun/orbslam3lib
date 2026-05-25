@@ -564,6 +564,8 @@ void saveLevelRight(int level, int i_offset, int subImagesCount, float scale, in
 /// @param distances2 Matching distances 2 (Distance to the second most corresponding points)
 /// @param distances2Len Matching distances 2 max length
 /// @return 0 if success
+//dsp实现函数2:两组orb描述子匹配.
+    //未被实际调用
 int orbslam3_bfMatchStereo(remote_handle64 h, const unsigned char* leftDescriptors, int leftDescriptorsLen, const unsigned char* rightDescriptors, int rightDescriptorsLen, short* indices, int indicesLen, short* distances1, int distances1Len, short* distances2, int distances2Len) {
     int leftDescriptorCount = leftDescriptorsLen / 32;
     int rightDescriptorCount = rightDescriptorsLen / 32;
@@ -1014,6 +1016,7 @@ AEEResult orbslam3_close(remote_handle64 handle) {
 /// @param distances2 the second distances of the matched features
 /// @param distances2Len the maximum length of the distances2 array
 /// @return 0 for success, 1 for error
+// A:dsp实现函数1:提取orb特征
 int orbslam3_extractFeatures(remote_handle64 h, const unsigned char* image, int imageLen, int width, int height, int stride, int threshold, int vLappingAreaLeft0, int vLappingAreaLeft1, int vLappingAreaRight0, int vLappingAreaRight1,
                              int* totalPointsLeft, int* leftKeypointsX, int leftKeypointsXLen, int* leftKeypointsY, int leftKeypointsYLen, int* leftKeypointsAngle, int leftKeypointsAngleLen, int* leftKeypointsLevel, int leftKeypointsLevelLen, uint8_t* leftKeypointsORB, int leftKeypointsORBLen,
                              int* totalPointsRight, int* rightKeypointsX, int rightKeypointsXLen, int* rightKeypointsY, int rightKeypointsYLen, int* rightKeypointsAngle, int rightKeypointsAngleLen, int* rightKeypointsLevel, int rightKeypointsLevelLen, uint8_t* rightKeypointsORB, int rightKeypointsORBLen,
